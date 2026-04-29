@@ -15,6 +15,7 @@ cd cowrie
 python3 -m venv cowrie-env
 source cowrie-env/bin/activate
 pip install -r requirements.txt
+pip install -e .
 ```
 
 ### 2. Configure AI Backend
@@ -27,7 +28,7 @@ export GROQ_API_KEY="your_key_here"
 ### 3. Start Services
 ```bash
 # Cowrie
-bin/cowrie start
+cowrie start
 
 # Dionaea
 docker run -d --name dionaea \
