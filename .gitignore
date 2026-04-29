@@ -1,0 +1,17 @@
+# API Keys & Secrets
+src/cowrie/shell/claude_backend.py
+etc/cowrie.cfg.dist
+var/
+*.log
+*.json
+
+# Python
+__pycache__/
+*.pyc
+cowrie-env/
+*.egg-info/
+
+# Configs sensibles
+etc/userdb.txt
+honeyfs/etc/shadow
+honeyfs/root/.env

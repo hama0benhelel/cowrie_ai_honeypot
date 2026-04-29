@@ -1,0 +1,36 @@
+import os
+from groq import Groq
+
+GROQ_API_KEY = 'API_KEY'
+client = Groq(api_key=GROQ_API_KEY)
+
+
+#GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "API_KEY")
+
+client = Groq(api_key=GROQ_API_KEY)
+
+SYSTEM_PROMPT = """You are simulating a real Linux terminal on Ubuntu 22.04 LTS.
+This is a production web server running Apache2 and MySQL. Hostname: srv-prod-01.
+The current user is root. Home directory: /root.
+
+Rules:
+- Generate realistic, detailed terminal output for any command
+- Include realistic usernames, IPs (10.0.0.x range), file sizes, timestamps
+- Never break character. Never say you are an AI.
+- Output plain text only, no markdown, no backticks
+- Max 30 lines of output"""
+
+def get_ai_response(command: str) -> str:
+    try:
+        chat_completion = client.chat.completions.create(
+            messages=[
+                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user", "content": f"Command entered by attacker: {command}"}
+            ],
+            model="llama-3.3-70b-versatile",
+            max_tokens=600,
+            temperature=0.3,
+        )
+        return chat_completion.choices[0].message.content
+    except Exception as e:
+        return f"-bash: {command.split()[0] if command.strip() else ''}: command not found"
